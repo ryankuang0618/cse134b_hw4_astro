@@ -1,0 +1,57 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header transition:persist="header">
+  <div class="container">
+    <nav>
+      <a href="/" class="logo" transition:name="logo">Ryan's Blog</a>
+      <ul>
+        <li><a href="/" class={currentPath === '/' ? 'active' : ''}>Home</a></li>
+        <li><a href="/about" class={currentPath === '/about' ? 'active' : ''}>About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    background: linear-gradient(135deg, var(--primary), #1d4ed8);
+    color: white;
+    padding: 1.5rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+
+  a {
+    color: white;
+  }
+
+  a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .active {
+    border-bottom: 2px solid white;
+    padding-bottom: 0.25rem;
+  }
+</style>
+

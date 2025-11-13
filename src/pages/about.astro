@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="About Ryan - Software Engineer & Grad Student">
+  <Header />
+  
+  <main>
+    <div class="container">
+      <article class="about-content">
+        <h1>Hey, I'm Ryan (Zih-Huan)</h1>
+        <p>I'm a software engineer and grad student at UC San Diego studying Computer Engineering. I'm passionate about building scalable systems and exploring how technology can solve real-world problems.</p>
+        
+        <h2>What I Do</h2>
+        <p>Currently, I'm diving deep into machine learning applications, networked services, and distributed systems. My background spans full-stack development, cloud infrastructure, and everything in between.</p>
+        
+        <p>Most recently, I interned at Meta where I worked on internal tooling for the Hack language and GraphQL, handling over 70 diffs and delivering projects ahead of schedule. Before that, I spent nearly two years at IBM building warehouse management systems with Domain-Driven Design and four-tier architecture.</p>
+        
+        <h2>My Technical Journey</h2>
+        <p>I'm comfortable working across the stack—from designing RESTful APIs and setting up CI/CD pipelines to optimizing database queries and implementing real-time features. My toolkit includes:</p>
+        <ul>
+          <li><strong>Languages:</strong> Java, JavaScript, Python, C#, and PHP (Hack)</li>
+          <li><strong>Backend:</strong> Spring Boot, Node.js, Express, ASP.NET MVC</li>
+          <li><strong>Cloud & DevOps:</strong> Azure, AWS, Docker, Kubernetes, Elasticsearch</li>
+          <li><strong>Databases:</strong> SQL Server, MySQL, MongoDB, Firebase</li>
+        </ul>
+
+        <h2>Projects I'm Proud Of</h2>
+        <p>Outside of work, I've built some interesting things—like smart glasses with real-time translation using Raspberry Pi and Google Cloud APIs, and a cross-platform currency exchange app with Flutter.</p>
+
+        <p>I started this blog to share what I'm learning and document the challenges I face while building software. Expect posts about system design, real-world engineering problems, and the occasional project deep-dive.</p>
+
+        <h2>Get In Touch</h2>
+        <p>I'm always up for chatting about tech, potential collaborations, or interesting problems. Feel free to reach out!</p>
+        <ul>
+          <li><strong>Email:</strong> ryankuang0618@gmail.com</li>
+          <li><strong>LinkedIn:</strong> Ryan(Zih Huan) Kuang</li>
+          <li><strong>Phone:</strong> (858) 779-7469</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .about-content {
+    max-width: 800px;
+    margin: 3rem auto;
+    background: var(--bg);
+    padding: 3rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    color: var(--text);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    margin-left: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+</style>
+

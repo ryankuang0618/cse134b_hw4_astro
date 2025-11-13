@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const allPosts = await import.meta.glob('./*.md');
+  
+  return Object.keys(allPosts).map((path) => {
+    const slug = path.replace('./', '').replace('.md', '');
+    return { params: { slug } };
+  });
+}
+
+const { slug } = Astro.params;
+const post = await import(`./${slug}.md`);
+const { Content, frontmatter } = post;
+
+const formattedDate = new Date(frontmatter.date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+---
+
+<Layout title={frontmatter.title} description={frontmatter.excerpt}>
+  <Header />
+  
+  <main>
+    <div class="container">
+      <article class="blog-post">
+        <header class="post-header">
+          <h1>{frontmatter.title}</h1>
+          <div class="post-meta">
+            <time datetime={frontmatter.date}>{formattedDate}</time>
+            <span class="separator">•</span>
+            <span>{frontmatter.readTime}</span>
+          </div>
+        </header>
+
+        <div class="post-content">
+          <Content />
+        </div>
+
+        <footer class="post-footer">
+          <a href="/" class="back-link">← Back to all posts</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .blog-post {
+    max-width: 800px;
+    margin: 3rem auto;
+    background: var(--bg);
+    padding: 3rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .post-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h1 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .post-meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #64748b;
+  }
+
+  .separator {
+    color: #cbd5e1;
+  }
+
+  .post-content {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .post-content :global(h2) {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .post-content :global(h3) {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .post-content :global(p) {
+    margin-bottom: 1.5rem;
+  }
+
+  .post-content :global(ul),
+  .post-content :global(ol) {
+    margin-left: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .post-content :global(code) {
+    background: #f1f5f9;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.9em;
+    font-family: 'Courier New', monospace;
+  }
+
+  .post-content :global(pre) {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-content :global(pre code) {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+
+  .post-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+  }
+
+  .back-link {
+    color: var(--primary);
+    font-weight: 500;
+  }
+</style>
+

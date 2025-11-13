@@ -1,0 +1,74 @@
+---
+interface Props {
+  title: string;
+  date: string;
+  excerpt: string;
+  slug: string;
+  readTime: string;
+}
+
+const { title, date, excerpt, slug, readTime } = Astro.props;
+
+const formattedDate = new Date(date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+---
+
+<article class="blog-card">
+  <h3><a href={`/blog/${slug}`}>{title}</a></h3>
+  <div class="meta">
+    <time datetime={date}>{formattedDate}</time>
+    <span class="separator">•</span>
+    <span>{readTime}</span>
+  </div>
+  <p>{excerpt}</p>
+  <a href={`/blog/${slug}`} class="read-more">Read more →</a>
+</article>
+
+<style>
+  .blog-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  h3 a {
+    color: var(--text);
+  }
+
+  .meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+  }
+
+  .separator {
+    color: #cbd5e1;
+  }
+
+  p {
+    color: #475569;
+    margin-bottom: 1rem;
+  }
+
+  .read-more {
+    color: var(--primary);
+    font-weight: 500;
+  }
+</style>
+
