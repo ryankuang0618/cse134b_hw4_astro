@@ -81,53 +81,51 @@ Preview the built site locally.
 3. Build command: `npm run build`
 4. Build output directory: `dist`
 
-### Netlify
-
-1. Push this repository to GitHub
-2. Connect to Netlify
-3. Build command: `npm run build`
-4. Publish directory: `dist`
-
 ## Key Astro Concepts Demonstrated
 
 ### 1. Component Reusability
+
 - **Header.astro**: Navigation component used on all pages
 - **Footer.astro**: Footer component used on all pages
 - **BlogCard.astro**: Reusable card for blog post previews
 
 ### 2. Layouts
+
 - **Layout.astro**: Base layout providing consistent structure, global styles, and meta tags
 
 ### 3. Dynamic Routes
+
 - **[...slug].astro**: Generates individual pages for each markdown file
 
 ### 4. Content Collections
+
 - Blog posts are markdown files with frontmatter metadata
 - Automatic sorting by date
 - Formatted dates and read times
 
 ### 5. Zero JavaScript
+
 - Static HTML generated at build time
 - No JS shipped to browser unless explicitly added
 - Fast page loads and excellent performance
 
 ## Blog Posts
 
-1. **My Meta Internship: Optimizing GraphQL** (Feb 15, 2025)
-2. **Building a Smart Glasses System** (Feb 10, 2025)
-3. **IBM: Building a Warehouse Management System** (Feb 5, 2025)
-4. **Lessons from My First Internship** (Jan 28, 2025)
-5. **Lessons from Production Systems** (Jan 20, 2025)
-6. **Building a Cross-Platform Mobile App** (Jan 15, 2025)
-
-
+1. **My Meta Internship: Optimizing GraphQL**
+2. **Building a Smart Glasses System**
+3. **IBM: Building a Warehouse Management System**
+4. **Lessons from My First Internship**
+5. **Lessons from Production Systems**
+6. **Building a Cross-Platform Mobile App**
 
 **How to see it:**
+
 1. Run `npm run dev`
 2. Click between "Home" and "About" in the navigation
 3. Observe the smooth fade + slide animation
 
 **Features:**
+
 - Custom fade + slide animations (600ms total)
 - Persistent header (no flickering)
 - Zero manual JavaScript required (Astro built-in)
@@ -146,8 +144,3 @@ Preview the built site locally.
 - Template section contains HTML-like markup
 - Scoped styles per component
 - Global styles in Layout component
-
-## License
-
-MIT
-
