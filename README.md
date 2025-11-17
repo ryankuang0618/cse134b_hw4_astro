@@ -52,8 +52,6 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:4321` to see the site.
-
 **Note**: Click between "Home" and "About" pages to see the smooth View Transition animations (fade + slide effect).
 
 ### Build
@@ -74,14 +72,6 @@ Preview the built site locally.
 
 ## Deployment
 
-### Cloudflare Pages
-
-1. Push this repository to GitHub
-2. Connect to Cloudflare Pages
-3. Build command: `npm run build`
-4. Build output directory: `dist`
-
-## Key Astro Concepts Demonstrated
 
 ### 1. Component Reusability
 
@@ -108,39 +98,3 @@ Preview the built site locally.
 - Static HTML generated at build time
 - No JS shipped to browser unless explicitly added
 - Fast page loads and excellent performance
-
-## Blog Posts
-
-1. **My Meta Internship: Optimizing GraphQL**
-2. **Building a Smart Glasses System**
-3. **IBM: Building a Warehouse Management System**
-4. **Lessons from My First Internship**
-5. **Lessons from Production Systems**
-6. **Building a Cross-Platform Mobile App**
-
-**How to see it:**
-
-1. Run `npm run dev`
-2. Click between "Home" and "About" in the navigation
-3. Observe the smooth fade + slide animation
-
-**Features:**
-
-- Custom fade + slide animations (600ms total)
-- Persistent header (no flickering)
-- Zero manual JavaScript required (Astro built-in)
-
-## Performance Benefits
-
-- **Minimal JavaScript**: Only View Transitions API polyfill when needed
-- **Optimized HTML**: Clean, semantic HTML generated at build time
-- **Fast Navigation**: Pre-rendered pages with smooth transitions
-- **SEO Friendly**: Search engines can easily crawl static HTML
-
-## Development Notes
-
-- Astro components use `.astro` extension
-- Frontmatter (---) contains component logic
-- Template section contains HTML-like markup
-- Scoped styles per component
-- Global styles in Layout component
